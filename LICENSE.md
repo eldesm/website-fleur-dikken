@@ -22,4 +22,4 @@ De code van de website is ook niet vrij te hergebruiken, tenzij daar schriftelij
 
 ## Contact
 
-Toestemming vragen: info@fleurdikken.nl
+Toestemming vragen: contact@fleurdikken.nl
