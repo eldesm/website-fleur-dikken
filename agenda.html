@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda, Fleur Dikken</title>
+  <meta name="description" content="Wanneer en waar ik speel.">
+  <meta name="theme-color" content="#86cfa9">
+  <meta property="og:title" content="Agenda, Fleur Dikken">
+  <meta property="og:description" content="Wanneer en waar ik speel.">
+  <meta property="og:image" content="https://www.fleurdikken.nl/beeld/delen.jpg">
+  <link rel="icon" href="beeld/icoon.png">
+  <link rel="preload" href="fonts/fleur-knipletter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body class="">
+  <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+  <header class="menu">
+    <a class="thuis" href="index.html">Fleur Dikken</a>
+    <nav aria-label="Menu"><ul><li><a href="agenda.html" aria-current="page">Agenda</a></li><li><a href="projecten.html">Projecten</a></li><li><a href="muziek.html">Muziek</a></li><li><a href="over.html">Over mij</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  </header>
+  <main id="inhoud" class="blad agenda-blad">
+    <div class="zijkant">
+      <h1>Agenda</h1>
+      <img class="blad-knipsel" src="beeld/figuren/et_stoet-groot.webp" width="1600" height="702" alt="" data-hoofd>
+    </div>
+    <div class="inhoud">
+      <ul class="agenda" id="agenda"></ul>
+      <noscript><p>Zet JavaScript aan om de speeldata te zien.</p></noscript>
+    </div>
+  </main>
+  <script src="agenda.js"></script>
+  <script src="site.js" defer></script>
+</body>
+</html>

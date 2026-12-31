@@ -1,0 +1,304 @@
+/* Website Fleur Dikken
+   Eén regel voor de hele site: figuren staan op letters, en Fleur draagt de rest.
+   --u is de maat van het tafereel: 100u breed, 62,5u hoog (staand scherm: 100u breed, 196u hoog). */
+
+@font-face { font-family: "Knipletter"; src: url(fonts/fleur-knipletter.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+@view-transition { navigation: auto; }
+
+:root {
+  --groen: #86cfa9;
+  --papier: var(--groen);
+  --inkt: #0d0d0d;
+  --wit: #fff;
+  --rood: #e2231a;
+  --u: min(1vw, calc(100svh / 62.5));
+  --rand: max(1.1rem, 2vw);
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; background: var(--papier); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--inkt); font: 500 1.3rem/1.42 "Alegreya Sans", "Gill Sans", sans-serif; overflow-x: clip; container-type: inline-size; }
+img { display: block; height: auto; }
+a { color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, p { margin: 0; }
+h1, h2, .naam, .mail, .menu { font-family: "Knipletter", Impact, sans-serif; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--inkt); outline-offset: 4px; }
+.onzichtbaar, .sla-over:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sla-over:focus { position: fixed; z-index: 99; top: 1rem; left: 1rem; padding: .5rem 1rem; background: var(--wit); }
+
+/* ── Menu ─────────────────────────────────────────── */
+main, footer { overflow-x: clip; }
+
+.menu { position: absolute; z-index: 40; inset: 0 0 auto; padding: 1.1rem var(--rand); display: flex; justify-content: space-between; align-items: baseline; font-size: 1.45rem; line-height: 1.2; pointer-events: none; }
+.menu a { pointer-events: auto; text-decoration: none; }
+.menu nav { margin-left: auto; }
+.menu ul { display: flex; gap: 1.5rem; }
+.menu a:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: .13em; text-underline-offset: .16em; }
+
+/* ── Het tafereel: voorpagina én onderkant van elke pagina ── */
+/* Op een breed scherm blijft Fleur in het midden en schuift de rest naar de randen: --sx is de ruimte naast het tafereel. */
+.toneel { --sx: 0px; position: relative; width: 100%; height: calc(62.5 * var(--u)); margin: 0 auto; }
+@supports (width: 1cqw) { .toneel { --sx: min(14 * var(--u), max(0px, (100cqw - 100 * var(--u)) / 2)); } }
+footer.toneel { margin-top: 5rem; height: calc(63 * var(--u)); overflow-y: clip; }
+.draagt { position: absolute; inset: 0 auto 0 var(--sx); width: calc(100 * var(--u)); transform-origin: 54% 150%; transform: rotate(calc(var(--wip, 0) * 1deg)); z-index: 10; pointer-events: none; }
+.fig { position: absolute; display: block; pointer-events: auto;
+  left: calc(var(--x) * var(--u) + (1 + var(--k, -1)) * var(--sx)); bottom: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
+  z-index: var(--z); transform-origin: 0 100%;
+  transform: rotate(calc((var(--r) + var(--wip, 0) * .9) * 1deg)) translateY(var(--op, 0)); transition: transform .18s ease-out; }
+.fig img { width: 100%; }
+.fig:hover, .fig:focus-visible { --op: -4.5%; }
+.fig:focus-visible { outline: none; filter: drop-shadow(0 0 0 #fff); }
+.fig:focus-visible img { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
+.fig-letters { width: auto; font: 400 calc(var(--w) * var(--u))/.9 "Knipletter"; color: var(--rood); text-decoration: none; }
+.fig-letters:focus-visible { outline: 3px solid #fff; }
+.fleur { --x: 17; --y: -87.7; --w: 52; --r: 0; --z: 10; --mx: 2; --my: -127.2; --mw: 96; --mr: 0; transform: none; }
+.naam { position: absolute; inset: auto 0 0; height: calc(11.4 * var(--u)); font-size: calc(12.2 * var(--u)); line-height: .95; text-transform: uppercase; z-index: 12; pointer-events: none; white-space: nowrap; }
+.naam a { text-decoration: none; }
+.naam span { position: absolute; bottom: 0; left: calc(1.2 * var(--u)); pointer-events: auto; clip-path: inset(0 -2%); }
+.naam span + span { left: calc(66.9 * var(--u) + 2 * var(--sx)); }
+.bijschrift { position: absolute; z-index: 30; left: calc(1.4 * var(--u)); top: calc(1.6 * var(--u)); font: 400 calc(4.8 * var(--u))/1.02 "Knipletter", Impact, sans-serif; pointer-events: none; }
+.bijschrift span { display: block; }
+
+
+/* Het menu: een knipsel op zijn eigen woord */
+.knipsel { position: absolute; display: grid; justify-items: center; width: max-content; text-decoration: none; pointer-events: none;
+  left: calc(var(--x) * var(--u) + (1 + var(--k, -1)) * var(--sx)); bottom: calc(var(--y) * var(--u)); z-index: var(--z); transform-origin: 0 100%;
+  transform: rotate(calc((var(--r) + var(--wip, 0) * .9) * 1deg)); }
+.knipsel img { width: calc(var(--w) * var(--u)); pointer-events: auto; transform-origin: 50% 100%; transition: transform .18s ease-out; position: relative; z-index: 1; }
+.knipsel b { font: 400 calc(var(--l) * var(--u))/.95 "Knipletter", Impact, sans-serif; text-transform: uppercase; white-space: nowrap; pointer-events: auto; padding: .12em .3em .1em; background: var(--wit); color: var(--inkt); margin-top: calc(-.35 * var(--u)); translate: calc(var(--bx) * var(--u)) 0; }
+.knipsel:hover img, .knipsel:focus-visible img { transform: translateY(-4.5%) rotate(-2deg); }
+.knipsel:hover b, .knipsel:focus-visible b { background: var(--inkt); color: var(--wit); }
+.knipsel:focus-visible { outline: none; }
+.knipsel:focus-visible img { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
+
+/* Geen woord bij het knipsel: met een muis verschijnt het linksboven zodra je het aanwijst,
+   op een telefoon bovenaan zodra je het aantikt. Nog een keer tikken gaat naar de pagina. */
+.bijschrift b { display: block; font-weight: 400; }
+.knipsel b { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.schilderij { border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.schilderij.draait img { animation: rondje .95s cubic-bezier(.5, 0, .25, 1); }
+@keyframes rondje { 0% { rotate: 0turn; scale: 1; } 50% { scale: 1.08; } 100% { rotate: 1turn; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .schilderij.draait img { animation: none; } }
+.knipsel.gekozen img { transform: translateY(-4.5%) rotate(-2deg); filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 0 #fff); }
+.bijschrift a { display: block; color: inherit; text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .12em; pointer-events: auto; }
+
+@media (hover: none), (max-aspect-ratio: 9/10) { .draagt .knipsel { z-index: max(var(--z), 15); } }
+
+/* Naar beneden op de voorpagina: de rest van Fleur, en een grapje */
+main.toneel { margin-bottom: calc(88.5 * var(--u)); }
+.billen { position: absolute; top: calc(100% + 4 * var(--u)); left: calc(2 * var(--u)); height: calc(80 * var(--u)); }
+.billen p { position: sticky; top: 24svh; font: 400 calc(8.4 * var(--u))/.98 "Knipletter", Impact, sans-serif; text-transform: uppercase; }
+.billen span { display: block; visibility: hidden; }
+.billen.zichtbaar span { visibility: visible; transition: visibility 0s; }
+.billen.zichtbaar span:nth-child(2) { transition-delay: .16s; }
+.billen.zichtbaar span:nth-child(3) { transition-delay: .32s; }
+.billen.zichtbaar span:nth-child(4) { transition-delay: .6s; }
+.billen.zichtbaar span:nth-child(5) { transition-delay: .9s; }
+
+@keyframes val { from { translate: 0 -110vh; } 80% { translate: 0 0; } 90% { translate: 0 -1.2%; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .valt .knipsel { animation: val .62s cubic-bezier(.5, 0, .9, .6) both; animation-delay: calc(.25s + var(--i) * .13s); }
+}
+
+/* ── Gewone pagina: titel links, inhoud rechts ──── */
+.blad { display: grid; grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); gap: 2.5rem clamp(2.2rem, 5vw, 5.5rem); align-items: start;
+  max-width: 82rem; margin: 0 auto; padding: 6.2rem var(--rand) 5rem; }
+.zijkant { position: sticky; top: 1.6rem; display: grid; justify-items: start; gap: 1.1rem; }
+.zijkant h1 { font-size: clamp(2.2rem, 3.3vw, 3.3rem); line-height: .98; text-transform: uppercase; text-wrap: balance; }
+.zijkant .jaar, .zijkant .van { font-weight: 800; margin-top: -.6rem; line-height: 1.25; }
+.zijkant .jaar + .van { margin-top: -1.05rem; }
+.naar-muziek { margin-top: 1.6rem; }
+.blad-knipsel { width: min(100%, 15rem); max-height: 52svh; object-fit: contain; object-position: left bottom; margin-top: .6rem; }
+.uitroep { font: 400 6rem/.9 "Knipletter", Impact, sans-serif; color: var(--rood); }
+.inhoud { min-width: 0; padding-top: .35rem; }
+.blad.project { padding-bottom: clamp(4rem, 9vw, 7rem); }
+.inhoud h2 { font-size: 1.6rem; line-height: 1.1; text-transform: uppercase; }
+
+/* ── Tekst en beeld ───────────────────────────────── */
+.tekst { max-width: 37rem; }
+.tekst p + p { margin-top: 1em; }
+.tekst p:first-child { font-size: 1.24em; line-height: 1.34; }
+.gegevens { margin-top: 1.6em; font-weight: 800; }
+.gegevens a, .ook-lijst a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.foto { display: block; clip-path: var(--knip); background: var(--inkt); }
+.foto img { width: 100%; transition: scale .3s ease-out; }
+.foto:hover img { scale: 1.02; }
+.foto:focus-visible img { box-shadow: inset 0 0 0 6px #fff; opacity: .8; }
+.filmpje { margin: 3rem 0 0; max-width: min(24rem, 100%); }
+.filmpje video { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); background: var(--inkt); clip-path: polygon(0 .6%, 99% 0, 100% 99.4%, 1% 100%); }
+.filmpje figcaption { margin-top: .5rem; font-size: 1rem; font-weight: 800; }
+.beelden { display: grid; gap: 0; margin-top: 3rem; max-width: 46rem; }
+.beelden .foto + .foto { width: 68%; margin: -1.4rem 0 0 auto; }
+.beelden .foto + .staand { width: 44%; }
+
+/* Fotoraster: rijen die precies passen, overal dezelfde tussenruimte */
+.galerij { --tussen: .55rem; display: flex; flex-wrap: wrap; gap: var(--tussen); }
+.project .galerij { margin-top: 3rem; }
+.galerij .foto { flex: calc(var(--ar) * 100) 1 calc(var(--ar) * 10rem); aspect-ratio: var(--ar); clip-path: none; overflow: hidden; }
+.galerij .foto img { height: 100%; object-fit: cover; }
+.galerij::after { content: ""; flex: 1e5 1 0; }
+.galerij.weinig { max-width: 37rem; }
+.galerij.weinig::after { content: none; }
+.galerij.vier .foto { flex-basis: calc(var(--ar) * 10.5rem); }
+.galerij.rijen { max-width: 37rem; row-gap: calc(var(--tussen) / 2); }
+.galerij.rijen::after { content: none; }
+.galerij.rijen .foto { flex: calc(var(--ar) * 100) 1 0; min-width: 0; }
+.galerij .breek { flex: 0 0 100%; height: 0; }
+
+.contactblad .tekst p { font-size: 1.24em; line-height: 1.34; }
+.mail { display: inline-block; margin-top: 1.4rem; font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
+.mail:hover { color: var(--wit); }
+
+/* ── Projectenoverzicht: onder elkaar ─────────────── */
+.overzicht .inhoud h2 + .rij { margin-top: .6rem; }
+.overzicht .inhoud .rij + h2 { margin-top: 3.4rem; }
+.rij { max-width: 46rem; }
+.rij a { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1.1rem 0; text-decoration: none; }
+.rij li + li a { border-top: 2px solid var(--inkt); }
+.figuurtje { display: grid; place-items: center; height: 6.5rem; }
+.figuurtje img { max-width: 7rem; max-height: 6.5rem; width: auto; object-fit: contain; transform-origin: 50% 100%; transition: transform .18s ease-out; }
+.figuurtje .uitroep { font-size: 4.6rem; }
+.wat b { font: 400 1.75rem/1.05 "Knipletter", Impact, sans-serif; text-transform: uppercase; }
+.wat small { font-weight: 800; font-size: 1rem; margin-left: .4rem; }
+.wat i { display: block; font-style: normal; font-weight: 800; font-size: 1rem; line-height: 1.2; margin-top: .3rem; }
+.wat > span { display: block; font-size: 1.08rem; line-height: 1.35; margin-top: .35rem; max-width: 34rem; }
+.rij a:hover .figuurtje img, .rij a:focus-visible .figuurtje img { transform: translateY(-5%) rotate(-2deg); }
+.rij a:hover b { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
+
+/* ── Agenda ───────────────────────────────────────── */
+.agenda { max-width: 46rem; }
+.agenda li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 1.6rem; padding: 1rem 0; }
+.agenda li + li { border-top: 2px solid var(--inkt); }
+.agenda time { font: 400 clamp(2.1rem, 3.4vw, 3.2rem)/.95 "Knipletter", Impact, sans-serif; white-space: nowrap; min-width: 3.1em; }
+.agenda h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.1; text-transform: none; }
+.agenda h2 a { text-decoration: none; }
+.agenda h2 a:hover { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .14em; }
+.agenda .leeg { display: block; font-size: 1.24em; }
+
+/* ── Muziek: platen met een plaat die eruit schuift ── */
+.aanhef { max-width: 34rem; font-size: 1.24em; line-height: 1.34; }
+.plaat { --hoes: clamp(10rem, 17vw, 15rem); display: grid; grid-template-columns: var(--hoes) minmax(0, 1fr); gap: 1.5rem calc(var(--hoes) * .3 + 1.4rem); align-items: start; margin-top: 3.4rem; max-width: 52rem; scroll-margin-top: 2rem; }
+.hoes { position: relative; isolation: isolate; }
+.hoes img { position: relative; z-index: 1; width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.vinyl { position: absolute; z-index: 0; inset: 3%; border-radius: 50%; translate: 0 0;
+  background: radial-gradient(circle, #0d0d0d 0 2.2%, transparent 2.4%), var(--label) center / 36% 36% no-repeat, repeating-radial-gradient(circle, #181818 0 1.4%, #262626 1.6% 2%, #141414 2.2% 2.8%), #111;
+  -webkit-mask: radial-gradient(circle, transparent 0 2.4%, #000 2.6%); mask: radial-gradient(circle, transparent 0 2.4%, #000 2.6%);
+  transition: translate .55s cubic-bezier(.3, .7, .3, 1); }
+.vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 8%, rgba(255,255,255,.13) 12%, transparent 17% 58%, rgba(255,255,255,.09) 62%, transparent 67%); }
+.plaat.speelt .vinyl { translate: 30% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .plaat.speelt .vinyl { animation: draai 1.8s linear infinite; }
+  .plaat.speelt.pauze .vinyl { animation-play-state: paused; }
+}
+@keyframes draai { to { rotate: 1turn; } }
+.over-plaat h2 { font-size: clamp(1.7rem, 2.4vw, 2.3rem); line-height: 1; text-transform: uppercase; }
+.over-plaat > p { margin-top: .4rem; font-size: 1.08rem; line-height: 1.35; }
+.nummers { list-style: none; margin: 1rem 0 0; padding: 0; counter-reset: nr; }
+.nummers a { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) auto; gap: .6rem; align-items: baseline; padding: .32rem .2rem; text-decoration: none; font-size: 1.12rem; line-height: 1.25; }
+.nummers li + li a { border-top: 1px solid rgba(13,13,13,.28); }
+.nummers .nr, .nummers .duur { font-variant-numeric: tabular-nums; }
+.nummers .duur { opacity: .75; }
+.nummers small { font-size: .85em; opacity: .75; }
+.nummers a:hover .t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.nummers a[aria-current] { font-weight: 800; }
+.nummers a[aria-current] .nr { font-size: 0; }
+.nummers a[aria-current] .nr::before { content: ""; display: inline-block; width: .75rem; height: .8rem; font-size: 1.12rem; background: var(--inkt); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.pauze .nummers a[aria-current] .nr::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.luister { display: inline-block; text-decoration: none; margin-top: 1rem; padding: .5rem 1.1rem .45rem; border: 0; background: var(--inkt); color: var(--wit); font: 400 1.3rem/1.2 "Knipletter"; white-space: nowrap; clip-path: polygon(0 5%, 99% 0, 100% 94%, 1.5% 100%); cursor: pointer; }
+.luister:hover, .luister:focus-visible { background: var(--wit); color: var(--inkt); }
+.spotify iframe { display: block; grid-column: 1 / -1; width: 100%; height: 352px; border: 0; }
+.ook { margin-top: 4rem; }
+.ook-lijst { margin-top: .6rem; max-width: 37rem; }
+.ook-lijst li { padding: .2rem 0; }
+.ook-lijst a { font-weight: 800; }
+
+/* De speler onderin beeld */
+.speler { position: fixed; z-index: 50; left: 50%; bottom: .9rem; translate: -50% 0; width: min(46rem, calc(100vw - 1.4rem));
+  display: grid; grid-template-columns: 3.4rem 2.8rem minmax(0, 1fr) auto; grid-template-areas: "hoes knop wat stap" "hoes knop tijd tijd"; gap: .1rem .9rem; align-items: center;
+  padding: .55rem 1rem .55rem .55rem; background: var(--inkt); color: var(--wit); clip-path: polygon(0 3%, 99.6% 0, 100% 96%, .4% 100%); }
+.speler[hidden] { display: none; }
+.speler-hoes { grid-area: hoes; width: 3.4rem; height: 3.4rem; object-fit: cover; }
+.speler-knop { grid-area: knop; width: 2.8rem; height: 2.8rem; border: 0; border-radius: 50%; background: var(--wit); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.speler-knop span { width: .95rem; height: 1rem; background: var(--inkt); clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.speler.pauze .speler-knop span { clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+.speler-wat { grid-area: wat; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+.speler-wat b { font: 400 1.2rem/1.2 "Knipletter", Impact, sans-serif; text-transform: uppercase; margin-right: .5rem; }
+.speler-wat span { font-size: 1rem; opacity: .8; }
+.speler-tijd { grid-area: tijd; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .7rem; align-items: center; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.speler-tijd input { width: 100%; height: 1.2rem; margin: 0; accent-color: var(--groen); cursor: pointer; }
+.speler-stap { grid-area: stap; border: 0; background: none; color: inherit; font: 400 1.05rem/1 "Knipletter", Impact, sans-serif; text-transform: uppercase; cursor: pointer; padding: .2rem 0; }
+.speler-stap:hover { text-decoration: underline; }
+.speler button:focus-visible { outline-color: var(--groen); }
+.muziek { padding-bottom: 8rem; }
+
+/* ── Foto groot ───────────────────────────────────── */
+.groot-beeld { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--papier); color: var(--inkt); }
+.groot-beeld[open] { display: grid; grid-template-rows: 1fr auto; }
+.groot-beeld img { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 1rem 1rem 0; }
+.groot-beeld div { display: flex; gap: 1.4rem; align-items: baseline; padding: .6rem var(--rand) .8rem; }
+.groot-beeld p { flex: 1; font-weight: 800; }
+.groot-beeld button { border: 0; background: none; color: inherit; font: 400 1.4rem/1.6 "Knipletter"; cursor: pointer; padding: 0 .1rem; }
+.groot-beeld button:hover { text-decoration: underline; }
+
+/* ── Staand scherm (telefoon) ─────────────────────── */
+@media (max-aspect-ratio: 9/10) {
+  /* Het tafereel is 100u breed en 168u hoog en past altijd op het eerste scherm, met de naam erin. */
+  :root { --u: min(1vw, calc(100svh / 168)); }
+  .toneel, .toneel:where(*) { --sx: max(0px, (100vw - 100 * var(--u)) / 2); height: calc(168 * var(--u)); }
+  .draagt { inset: 0; width: auto; }
+  footer.toneel { height: calc(196 * var(--u)); }
+  .fig { left: calc(var(--mx) * var(--u) + var(--sx)); bottom: calc(var(--my) * var(--u)); width: calc(var(--mw) * var(--u)); transform: rotate(calc(var(--mr) * 1deg)) translateY(var(--op, 0)); }
+  .fig-letters { width: auto; font-size: calc(var(--mw) * var(--u)); }
+  .draagt { z-index: auto; }
+  .naam { height: auto; z-index: 8; }
+  .naam span { left: calc(2.4 * var(--u) + var(--sx)); bottom: calc(16.6 * var(--u)); font-size: calc(21.5 * var(--u)); }
+  .naam span + span { left: calc(2.4 * var(--u) + var(--sx)); bottom: 0; font-size: calc(18 * var(--u)); }
+  .bijschrift { left: 0; right: 0; top: calc(1.4 * var(--u)); text-align: center; font-size: calc(6.6 * var(--u)); }
+  .bijschrift a, .bijschrift b { font-size: calc(9 * var(--u)); line-height: 1; }
+  .bijschrift span { display: inline; }
+  .knipsel { left: calc(var(--mx) * var(--u) + var(--sx)); bottom: calc(var(--my) * var(--u)); transform: rotate(calc(var(--mr) * 1deg)); }
+  .knipsel img { width: calc(var(--mw) * var(--u)); }
+  main.toneel { margin: 0 auto calc(128 * var(--u)); }
+  footer.toneel { margin-top: 3rem; }
+  .billen { top: calc(100% + 7 * var(--u)); left: calc(2.4 * var(--u)); height: calc(112 * var(--u)); }
+  .billen p { font-size: calc(9.6 * var(--u)); top: 30svh; }
+  /* Eén rij: Fleur Dikken (terug naar de voorpagina) en dan het menu */
+  .menu { display: flex; align-items: baseline; justify-content: space-between; gap: .45em; padding: .9rem var(--rand); font-size: clamp(.7rem, 3.2vw, 1.6rem); white-space: nowrap; }
+  .menu nav, .menu ul { display: contents; }
+  .menu nav { margin: 0; }
+}
+/* Smalle schermen: alles onder elkaar, de titel met zijn knipsel ernaast */
+@media (max-width: 760px) {
+  .blad { display: block; padding-top: 4.6rem; }
+  .zijkant { position: static; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 1rem; margin-bottom: 2rem; }
+  .zijkant h1 { grid-row: 1; font-size: clamp(2.2rem, 10vw, 3rem); }
+  .zijkant .jaar, .zijkant .van { grid-column: 1; margin-top: .3rem; }
+  .zijkant .jaar + .van { margin-top: 0; }
+  .blad-knipsel, .zijkant .uitroep { grid-column: 2; grid-row: 1 / span 2; width: auto; max-width: 34vw; max-height: 32vw; margin: 0; }
+  .zijkant .uitroep { font-size: 4rem; }
+  .agenda li { grid-template-columns: 1fr auto; padding: 1.1rem 0; }
+  .agenda time { grid-column: 1 / -1; font-size: 2.6rem; }
+  .rij a { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1rem; }
+  .figuurtje { height: 5rem; }
+  .figuurtje img { max-width: 4.6rem; max-height: 5rem; }
+  .beelden { margin-inline: calc(-1 * var(--rand)); }
+  .beelden .foto + .foto { margin-right: var(--rand); }
+  .galerij { --tussen: .35rem; margin-inline: calc(-1 * var(--rand)); }
+  .galerij .foto { flex-basis: calc(var(--ar) * 6.6rem); }
+  .plaat { --hoes: 40vw; gap: 1.2rem calc(var(--hoes) * .3 + 1rem); }
+  .over-plaat { display: contents; }
+  .over-plaat h2 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.7rem; }
+  .plaat > .hoes { grid-row: 1 / span 2; }
+  .over-plaat > p { grid-column: 2; grid-row: 2; margin: 0; font-size: 1rem; }
+  .nummers, .plaat .luister { grid-column: 1 / -1; }
+  .nummers { margin-top: 0; }
+  .plaat .luister { justify-self: start; margin: 0; }
+  .speler { grid-template-columns: 3rem 2.6rem minmax(0, 1fr) auto; bottom: .5rem; }
+  .speler-hoes { width: 3rem; height: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-group(*) { animation: none !important; transition: none !important; }
+}
