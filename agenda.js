@@ -11,9 +11,9 @@
 //    info       link naar meer informatie, als er geen kaartjes zijn (mag je weglaten)
 // ────────────────────────────────────────────────────────────
 const AGENDA = [
-  { datum: "2027-01-09", wat: "Kwestie Kaiser", waar: "Schouwburg Odeon, Zwolle", pagina: "kwestie-kaiser", kaartjes: "https://www.zwolsetheaters.nl/" },
-  { datum: "2027-01-10", wat: "Kwestie Kaiser", waar: "Schouwburg Odeon, Zwolle", pagina: "kwestie-kaiser", kaartjes: "https://www.zwolsetheaters.nl/" },
-  { datum: "2027-01-15", wat: "Kwestie Kaiser", waar: "Junushoff, Wageningen", pagina: "kwestie-kaiser", kaartjes: "https://www.junushoff.nl/" },
+  { datum: "2027-01-09", wat: "Kwestie Kaiser", waar: "Schouwburg Odeon, Zwolle", pagina: "kwestie-kaiser", kaartjes: "https://www.zwolsetheaters.nl/programma/2026-2027/theatergroep-de-jonge-honden-kwestie-kaiser" },
+  { datum: "2027-01-10", wat: "Kwestie Kaiser", waar: "Schouwburg Odeon, Zwolle", pagina: "kwestie-kaiser", kaartjes: "https://www.zwolsetheaters.nl/programma/2026-2027/theatergroep-de-jonge-honden-kwestie-kaiser" },
+  { datum: "2027-01-15", wat: "Kwestie Kaiser", waar: "Junushoff, Wageningen", pagina: "kwestie-kaiser", kaartjes: "https://www.junushoff.nl/programma/theatergroep-jonge-honden-thyj" },
   { datum: "2027-01-29", wat: "Trio Cinéma", waar: "Uitnacht, Arnhem", tijd: "18:00", pagina: "trio-cinema", info: "https://www.uitnacht.nl/info/" },
 ];
 
