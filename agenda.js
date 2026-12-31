@@ -40,4 +40,17 @@ const AGENDA = [
     else if (v.info) rij.append(maak("a", "Meer info", { href: v.info, className: "luister", target: "_blank", rel: "noopener" }));
     lijst.append(rij);
   }
+
+  // Dezelfde optredens, in een vorm die zoekmachines kunnen lezen.
+  const site = "https://fleurdikken.nl/";
+  const optredens = komend.map((v) => ({
+    "@type": "Event",
+    name: v.wat,
+    startDate: v.tijd ? `${v.datum}T${v.tijd}` : v.datum,
+    location: { "@type": "Place", name: v.waar, address: { "@type": "PostalAddress", addressLocality: v.waar.split(",").pop().trim(), addressCountry: "NL" } },
+    performer: { "@type": "Person", "@id": `${site}#fleur`, name: "Fleur Dikken" },
+    url: v.pagina ? `${site}projecten/${v.pagina}.html` : `${site}agenda.html`,
+    ...(v.kaartjes && { offers: { "@type": "Offer", url: v.kaartjes } }),
+  }));
+  if (optredens.length) document.head.append(maak("script", JSON.stringify({ "@context": "https://schema.org", "@graph": optredens }), { type: "application/ld+json" }));
 })();
