@@ -287,7 +287,7 @@ main.toneel { margin-bottom: calc(88.5 * var(--u)); }
   .beelden { margin-inline: calc(-1 * var(--rand)); }
   .beelden .foto + .foto { margin-right: var(--rand); }
   .galerij { --tussen: .35rem; margin-inline: calc(-1 * var(--rand)); }
-  .galerij .foto { flex-basis: calc(var(--ar) * 6.6rem); }
+  .galerij .foto, .galerij.vier .foto { flex-basis: calc(var(--ar) * 6.6rem); }
   .plaat { --hoes: 40vw; gap: 1.2rem calc(var(--hoes) * .3 + 1rem); }
   .over-plaat { display: contents; }
   .over-plaat h2 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.7rem; }
