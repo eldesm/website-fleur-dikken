@@ -15,6 +15,11 @@ const AGENDA = [
   { datum: "2027-01-10", wat: "Kwestie Kaiser", waar: "Schouwburg Odeon, Zwolle", pagina: "kwestie-kaiser", kaartjes: "https://www.zwolsetheaters.nl/programma/2026-2027/theatergroep-de-jonge-honden-kwestie-kaiser" },
   { datum: "2027-01-15", wat: "Kwestie Kaiser", waar: "Junushoff, Wageningen", pagina: "kwestie-kaiser", kaartjes: "https://www.junushoff.nl/programma/theatergroep-jonge-honden-thyj" },
   { datum: "2027-01-29", wat: "Trio Cinéma", waar: "Uitnacht, Arnhem", tijd: "18:00", pagina: "trio-cinema", info: "https://www.uitnacht.nl/info/" },
+  { datum: "2027-04-05", wat: "Een Vreemde Dag", waar: "De Tamboer, Hoogeveen", pagina: "een-vreemde-dag", kaartjes: "https://detamboer.nl/" },
+  { datum: "2027-04-08", wat: "Een Vreemde Dag", waar: "Deventer Schouwburg, Deventer", pagina: "een-vreemde-dag", kaartjes: "https://deventerschouwburg.nl/programma/een-vreemde-dag-reprise" },
+  { datum: "2027-05-02", wat: "Een Vreemde Dag", waar: "Schouwburg Odeon, Zwolle", pagina: "een-vreemde-dag", kaartjes: "https://www.zwolsetheaters.nl/programma/2026-2027/een-vreemde-dag-de-jonge-honden" },
+  { datum: "2027-05-03", wat: "Een Vreemde Dag", waar: "Schouwburg Odeon, Zwolle", pagina: "een-vreemde-dag", kaartjes: "https://www.zwolsetheaters.nl/programma/2026-2027/een-vreemde-dag-de-jonge-honden" },
+  { datum: "2027-05-04", wat: "Een Vreemde Dag", waar: "Schouwburg Odeon, Zwolle", pagina: "een-vreemde-dag", kaartjes: "https://www.zwolsetheaters.nl/programma/2026-2027/een-vreemde-dag-de-jonge-honden" },
 ];
 
 // ── Hieronder hoef je niets te veranderen ───────────────────
